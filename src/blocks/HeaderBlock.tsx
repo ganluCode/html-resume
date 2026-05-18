@@ -8,15 +8,17 @@ export interface BlockProps {
   theme: ThemeTokens;
 }
 
+interface ContactItem {
+  label?: string;
+  value: string;
+  url?: string;
+}
+
 interface HeaderData {
   name?: string;
-  title?: string;
-  email?: string;
-  phone?: string;
-  location?: string;
-  github?: string;
-  linkedin?: string;
-  website?: string;
+  headline?: string;
+  photo?: string;
+  contacts?: ContactItem[];
 }
 
 function asHeaderData(data: unknown): HeaderData {
@@ -27,15 +29,7 @@ function asHeaderData(data: unknown): HeaderData {
 export function HeaderBlock({ data, theme }: BlockProps) {
   const d = asHeaderData(data);
   const { color, font, spacing, lineHeight } = theme;
-
-  const contactItems = [
-    d.email,
-    d.phone,
-    d.location,
-    d.github,
-    d.linkedin,
-    d.website,
-  ].filter(Boolean) as string[];
+  const contacts = d.contacts ?? [];
 
   return (
     <View style={{ marginBottom: spacing.section }}>
@@ -52,29 +46,28 @@ export function HeaderBlock({ data, theme }: BlockProps) {
           {d.name}
         </Text>
       )}
-      {d.title && (
+      {d.headline && (
         <Text
           style={{
             fontFamily: font.family,
             fontSize: font.size.h2,
             color: color.muted,
             lineHeight: lineHeight.tight,
-            marginTop: 4,
+            marginTop: spacing.entry / 2,
           }}
         >
-          {d.title}
+          {d.headline}
         </Text>
       )}
-      {contactItems.length > 0 && (
+      {contacts.length > 0 && (
         <View
           style={{
             flexDirection: 'row',
             flexWrap: 'wrap',
             marginTop: spacing.entry,
-            gap: 12,
           }}
         >
-          {contactItems.map((item, i) => (
+          {contacts.map((item, i) => (
             <Text
               key={i}
               style={{
@@ -82,9 +75,10 @@ export function HeaderBlock({ data, theme }: BlockProps) {
                 fontSize: font.size.small,
                 color: color.muted,
                 lineHeight: lineHeight.body,
+                marginRight: spacing.entry,
               }}
             >
-              {item}
+              {item.value}
             </Text>
           ))}
         </View>

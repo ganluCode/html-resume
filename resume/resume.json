@@ -81,5 +81,14 @@
     "美团技术委员会最佳创新奖（2020）",
     "ACM-ICPC 华东赛区银奖（2015）",
     "同济大学优秀毕业生（2016）"
+  ],
+  "languages": [
+    { "name": "中文", "level": 5 },
+    { "name": "英文", "level": 4 },
+    { "name": "日文", "level": 2 }
+  ],
+  "certificates": [
+    { "label": "CKA", "value": "Certified Kubernetes Administrator（2023）" },
+    { "label": "AWS", "value": "Solutions Architect – Associate（2022）" }
   ]
 }

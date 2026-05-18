@@ -3,7 +3,7 @@ import { BlockProps } from './HeaderBlock';
 
 interface RatedItem {
   name: string;
-  rating: number | string;
+  level: number | string;
 }
 
 function asRatedItems(data: unknown): RatedItem[] {
@@ -13,7 +13,7 @@ function asRatedItems(data: unknown): RatedItem[] {
       typeof item === 'object' &&
       item !== null &&
       typeof (item as RatedItem).name === 'string' &&
-      ((item as RatedItem).rating !== undefined)
+      (item as RatedItem).level !== undefined
   ) as RatedItem[];
 }
 
@@ -69,8 +69,8 @@ export function RatedListBlock({ section, data, theme }: BlockProps) {
             >
               {item.name}
             </Text>
-            {typeof item.rating === 'number'
-              ? renderDots(item.rating, color, font.size.body)
+            {typeof item.level === 'number'
+              ? renderDots(item.level, color, font.size.body)
               : (
                 <Text
                   style={{
@@ -80,7 +80,7 @@ export function RatedListBlock({ section, data, theme }: BlockProps) {
                     lineHeight: lineHeight.tight,
                   }}
                 >
-                  {item.rating}
+                  {item.level}
                 </Text>
               )}
           </View>

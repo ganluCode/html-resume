@@ -1,20 +1,29 @@
 import { View, Text } from '@react-pdf/renderer';
 import { BlockProps } from './HeaderBlock';
 
+interface TimelinePeriod {
+  start?: string;
+  end?: string;
+}
+
 interface TimelineEntry {
   title?: string;
   subtitle?: string;
-  dateRange?: string;
-  date_range?: string;
+  period?: TimelinePeriod;
   location?: string;
-  points?: string[];
-  bullets?: string[];
-  description?: string;
+  summary?: string;
+  highlights?: string[];
 }
 
 function asEntries(data: unknown): TimelineEntry[] {
   if (Array.isArray(data)) return data.filter((e) => typeof e === 'object' && e !== null) as TimelineEntry[];
   return [];
+}
+
+function formatPeriod(period?: TimelinePeriod): string {
+  if (!period) return '';
+  const parts = [period.start, period.end].filter(Boolean);
+  return parts.join(' – ');
 }
 
 export function TimelineBlock({ section, data, theme }: BlockProps) {
@@ -36,8 +45,8 @@ export function TimelineBlock({ section, data, theme }: BlockProps) {
         {section.title}
       </Text>
       {entries.map((entry, i) => {
-        const date = entry.dateRange ?? entry.date_range ?? '';
-        const bullets = entry.points ?? entry.bullets ?? [];
+        const date = formatPeriod(entry.period);
+        const bullets = entry.highlights ?? [];
 
         return (
           <View key={i} wrap={false} style={{ marginBottom: spacing.entry }}>
@@ -94,17 +103,17 @@ export function TimelineBlock({ section, data, theme }: BlockProps) {
                 </Text>
               )}
             </View>
-            {entry.description && (
+            {entry.summary && (
               <Text
                 style={{
                   fontFamily: font.family,
                   fontSize: font.size.body,
                   color: color.text,
                   lineHeight: lineHeight.body,
-                  marginTop: 4,
+                  marginTop: spacing.entry / 2,
                 }}
               >
-                {entry.description}
+                {entry.summary}
               </Text>
             )}
             {bullets.map((point, j) => (
