@@ -1,0 +1,46 @@
+{
+  "sections": [
+    {
+      "id": "header",
+      "title": "个人信息",
+      "type": "header",
+      "order": 1
+    },
+    {
+      "id": "summary",
+      "title": "研究方向",
+      "type": "richtext",
+      "order": 2
+    },
+    {
+      "id": "education",
+      "title": "教育经历",
+      "type": "timeline",
+      "order": 3
+    },
+    {
+      "id": "publications",
+      "title": "学术论文",
+      "type": "timeline",
+      "order": 4
+    },
+    {
+      "id": "research",
+      "title": "科研项目",
+      "type": "timeline",
+      "order": 5
+    },
+    {
+      "id": "awards",
+      "title": "奖项与荣誉",
+      "type": "key-value",
+      "order": 6
+    },
+    {
+      "id": "skills",
+      "title": "研究技能",
+      "type": "tags",
+      "order": 7
+    }
+  ]
+}

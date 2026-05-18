@@ -1,0 +1,46 @@
+{
+  "sections": [
+    {
+      "id": "header",
+      "title": "个人信息",
+      "type": "header",
+      "order": 1
+    },
+    {
+      "id": "bio",
+      "title": "作品集简介",
+      "type": "richtext",
+      "order": 2
+    },
+    {
+      "id": "projects",
+      "title": "设计项目",
+      "type": "timeline",
+      "order": 3
+    },
+    {
+      "id": "experience",
+      "title": "工作经历",
+      "type": "timeline",
+      "order": 4
+    },
+    {
+      "id": "skills",
+      "title": "设计技能",
+      "type": "tags",
+      "order": 5
+    },
+    {
+      "id": "tools",
+      "title": "工具熟练度",
+      "type": "rated-list",
+      "order": 6
+    },
+    {
+      "id": "education",
+      "title": "教育经历",
+      "type": "timeline",
+      "order": 7
+    }
+  ]
+}

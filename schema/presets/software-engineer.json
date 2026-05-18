@@ -1,0 +1,46 @@
+{
+  "sections": [
+    {
+      "id": "header",
+      "title": "个人信息",
+      "type": "header",
+      "order": 1
+    },
+    {
+      "id": "summary",
+      "title": "个人简介",
+      "type": "richtext",
+      "order": 2
+    },
+    {
+      "id": "skills",
+      "title": "技术技能",
+      "type": "rated-list",
+      "order": 3
+    },
+    {
+      "id": "experience",
+      "title": "工作经历",
+      "type": "timeline",
+      "order": 4
+    },
+    {
+      "id": "projects",
+      "title": "项目经历",
+      "type": "timeline",
+      "order": 5
+    },
+    {
+      "id": "education",
+      "title": "教育经历",
+      "type": "timeline",
+      "order": 6
+    },
+    {
+      "id": "tools",
+      "title": "工具与语言",
+      "type": "tags",
+      "order": 7
+    }
+  ]
+}
