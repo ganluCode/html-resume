@@ -1,0 +1,85 @@
+{
+  "header": {
+    "name": "张明远",
+    "headline": "高级软件工程师 / 全栈开发",
+    "contacts": [
+      { "label": "邮箱", "value": "zhanmingyuan@example.com", "url": "mailto:zhanmingyuan@example.com" },
+      { "label": "手机", "value": "+86 138 0000 1234" },
+      { "label": "GitHub", "value": "github.com/zhanmingyuan", "url": "https://github.com/zhanmingyuan" },
+      { "label": "所在地", "value": "北京市" }
+    ]
+  },
+  "summary": "拥有 8 年全栈开发经验，擅长 React、Node.js 及云原生架构设计。热衷于通过技术手段解决复杂业务问题，具备带领跨职能团队从零到一交付产品的经验。在高并发系统设计与性能优化方面有深入实践，曾主导日均 PV 千万级平台的架构重构。",
+  "experience": [
+    {
+      "title": "高级软件工程师",
+      "subtitle": "字节跳动",
+      "period": { "start": "2021-06", "end": "至今" },
+      "location": "北京",
+      "summary": "负责内容推荐平台核心服务的设计与开发。",
+      "highlights": [
+        "主导推荐引擎服务重构，将接口 P99 延迟从 800ms 降低至 120ms",
+        "设计并落地基于 Kafka 的事件驱动架构，支撑日均 5 亿次用户行为数据入库",
+        "带领 4 人小组完成广告归因系统从单体到微服务的拆分，上线后故障率下降 70%",
+        "推动团队引入 gRPC 与 Protocol Buffers，跨服务调用耗时减少 40%"
+      ]
+    },
+    {
+      "title": "软件工程师",
+      "subtitle": "美团",
+      "period": { "start": "2018-07", "end": "2021-05" },
+      "location": "北京",
+      "summary": "参与外卖配送调度系统的核心模块开发与维护。",
+      "highlights": [
+        "开发骑手实时位置追踪服务，支持超过 50 万骑手同时在线",
+        "优化订单分配算法，平均配送时效提升 15%",
+        "构建监控告警平台，实现分钟级异常感知，MTTR 缩短 60%",
+        "参与 MySQL 到 TiDB 的数据库迁移项目，保障业务零停机切换"
+      ]
+    },
+    {
+      "title": "初级前端工程师",
+      "subtitle": "某创业公司",
+      "period": { "start": "2016-07", "end": "2018-06" },
+      "location": "上海",
+      "highlights": [
+        "使用 React 重写公司官网与后台管理系统，页面加载速度提升 50%",
+        "参与小程序从零开发，上线 3 个月获得 20 万注册用户"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "title": "计算机科学与技术 学士",
+      "subtitle": "同济大学",
+      "period": { "start": "2012-09", "end": "2016-06" },
+      "location": "上海",
+      "highlights": [
+        "GPA 3.8/4.0，专业排名前 10%",
+        "计算机网络、操作系统、算法与数据结构等核心课程成绩优秀",
+        "校 ACM 竞赛队成员，获华东赛区银奖"
+      ]
+    }
+  ],
+  "skills": [
+    "TypeScript",
+    "React",
+    "Node.js",
+    "Go",
+    "Python",
+    "PostgreSQL",
+    "Redis",
+    "Kafka",
+    "Docker",
+    "Kubernetes",
+    "AWS",
+    "系统设计",
+    "微服务架构"
+  ],
+  "awards": [
+    "字节跳动 2023 年度优秀员工",
+    "美团技术委员会最佳创新奖（2020）",
+    "ACM-ICPC 华东赛区银奖（2015）",
+    "同济大学优秀毕业生（2016）"
+  ]
+}
