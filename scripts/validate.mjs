@@ -1,4 +1,4 @@
-import { readFileSync } from 'fs';
+import { readFileSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
 import Ajv2020 from 'ajv/dist/2020.js';
@@ -107,8 +107,29 @@ if (errors.length === 0) {
   }
 }
 
+// ai-builder 模板数据校验（可选文件，不存在时跳过）
+const aiBuilderDataPath = resolve(root, 'resume/ai-builder.json');
+const aiBuilderSchemaPath = resolve(root, 'schema/templates/ai-builder.schema.json');
+
+if (existsSync(aiBuilderDataPath)) {
+  const aiBuilderSchema = readJson(aiBuilderSchemaPath);
+  const aiBuilderData = readJson(aiBuilderDataPath);
+
+  const ajv3 = createAjv();
+  const validateAiBuilder = ajv3.compile(aiBuilderSchema);
+  if (!validateAiBuilder(aiBuilderData)) {
+    for (const err of validateAiBuilder.errors ?? []) {
+      errors.push({
+        file: 'resume/ai-builder.json',
+        path: err.instancePath || '/',
+        message: toMessage(err),
+      });
+    }
+  }
+}
+
 if (errors.length === 0) {
-  console.log('✓ 校验通过：schema.json 和 resume.json 均合法。');
+  console.log('✓ 校验通过：schema.json、resume.json 和 ai-builder.json 均合法。');
   process.exit(0);
 } else {
   for (const err of errors) {
