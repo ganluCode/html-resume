@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://html-resume/schema/templates/ai-builder.schema.json",
+  "title": "AI Builder Resume Data",
+  "type": "object",
+  "required": [
+    "profile",
+    "capabilities",
+    "featuredProject",
+    "experiments",
+    "philosophy",
+    "careerEvolution",
+    "strengths",
+    "systemImpact",
+    "methodology",
+    "education"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "type": "object",
+      "required": ["nameCn", "nameEn", "title", "subtitle", "summary", "contacts"],
+      "additionalProperties": false,
+      "properties": {
+        "nameCn": { "type": "string", "minLength": 1 },
+        "nameEn": { "type": "string", "minLength": 1 },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "summary": { "type": "string" },
+        "contacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["type", "label", "value"],
+            "additionalProperties": false,
+            "properties": {
+              "type": { "type": "string" },
+              "label": { "type": "string" },
+              "value": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "required": ["aiEngineering", "engineeringStack"],
+      "additionalProperties": false,
+      "properties": {
+        "aiEngineering": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "engineeringStack": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "featuredProject": {
+      "type": "object",
+      "required": ["name", "subtitle", "link", "description", "workflowSteps", "terminalLogs", "metrics", "highlights"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "link": { "type": "string" },
+        "description": { "type": "string" },
+        "workflowSteps": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "terminalLogs": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["value", "label"],
+            "additionalProperties": false,
+            "properties": {
+              "value": { "type": "string" },
+              "label": { "type": "string" }
+            }
+          }
+        },
+        "highlights": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "experiments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "philosophy": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "careerEvolution": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["period", "title", "keywords"],
+        "additionalProperties": false,
+        "properties": {
+          "period": { "type": "string" },
+          "title": { "type": "string" },
+          "keywords": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "strengths": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "items"],
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string" },
+          "items": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "systemImpact": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["value", "label"],
+        "additionalProperties": false,
+        "properties": {
+          "value": { "type": "string" },
+          "label": { "type": "string" }
+        }
+      }
+    },
+    "methodology": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "education": {
+      "type": "object",
+      "required": ["school", "degree", "period"],
+      "additionalProperties": false,
+      "properties": {
+        "school": { "type": "string" },
+        "degree": { "type": "string" },
+        "period": { "type": "string" }
+      }
+    }
+  }
+}
