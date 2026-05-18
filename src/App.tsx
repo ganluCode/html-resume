@@ -1,34 +1,53 @@
+import React, { useState } from 'react';
 import { PDFViewer } from '@react-pdf/renderer'
 import { loadResume } from './data/loadResume'
 import ValidationPanel from './components/ValidationPanel'
-import { Toolbar } from './components/Toolbar'
+import { Toolbar, TemplateId } from './components/Toolbar'
 import { registerFonts } from './theme/fonts'
 import { ClassicTemplate } from './templates/classic/ClassicTemplate'
+import AiBuilderTemplate from './templates/ai-builder/AiBuilderTemplate'
 import { defaultTheme } from './theme/tokens'
 
 registerFonts()
 
-const result = loadResume()
+const classicResult = loadResume()
 
 export default function App() {
-  if (!result.ok) {
-    return <ValidationPanel errors={result.errors} />
+  const [selectedTemplate, setSelectedTemplate] = useState<TemplateId>('classic');
+
+  if (selectedTemplate === 'classic' && !classicResult.ok) {
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', height: '100vh' }}>
+        <Toolbar
+          selectedTemplate={selectedTemplate}
+          onTemplateChange={setSelectedTemplate}
+        />
+        <ValidationPanel errors={classicResult.errors} />
+      </div>
+    )
   }
 
-  const header = result.data['header'] as { name?: string } | undefined
-  const name = header?.name
+  let doc: React.ReactElement;
+  let name: string | undefined;
 
-  const doc = (
-    <ClassicTemplate
-      sections={result.sections}
-      data={result.data}
-      theme={defaultTheme}
-    />
-  )
+  if (selectedTemplate === 'ai-builder') {
+    doc = <AiBuilderTemplate />;
+    name = undefined;
+  } else {
+    const { sections, data } = classicResult as Extract<typeof classicResult, { ok: true }>;
+    const header = data['header'] as { name?: string } | undefined;
+    name = header?.name;
+    doc = <ClassicTemplate sections={sections} data={data} theme={defaultTheme} />;
+  }
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100vh' }}>
-      <Toolbar doc={doc} name={name} />
+      <Toolbar
+        doc={doc}
+        name={name}
+        selectedTemplate={selectedTemplate}
+        onTemplateChange={setSelectedTemplate}
+      />
       <PDFViewer style={{ flex: 1, width: '100%' }}>
         {doc}
       </PDFViewer>
