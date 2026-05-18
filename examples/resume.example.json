@@ -1,0 +1,124 @@
+{
+  "header": {
+    "name": "李晓雯",
+    "headline": "高级前端工程师 / 用户体验专家",
+    "contacts": [
+      { "label": "邮箱", "value": "lixiaowen@example.com", "url": "mailto:lixiaowen@example.com" },
+      { "label": "手机", "value": "+86 139 8888 5678" },
+      { "label": "GitHub", "value": "github.com/lixiaowen", "url": "https://github.com/lixiaowen" },
+      { "label": "个人博客", "value": "lixiaowen.dev", "url": "https://lixiaowen.dev" },
+      { "label": "所在地", "value": "上海市" }
+    ]
+  },
+  "summary": "拥有 6 年前端开发经验，专注于构建高性能、高可用的 Web 应用。深度参与过千万级日活产品的前端架构设计，擅长 React 生态与工程化体系建设。对用户体验有较强的感知力，能在工程严谨性与产品体验之间找到平衡点。热衷开源，参与维护过多个社区组件库，累计 GitHub Stars 超过 2000。",
+  "experience": [
+    {
+      "title": "高级前端工程师",
+      "subtitle": "阿里巴巴（淘宝）",
+      "period": { "start": "2022-03", "end": "至今" },
+      "location": "杭州 / 远程",
+      "summary": "负责淘宝直播前端团队的技术规划与核心功能研发。",
+      "highlights": [
+        "主导直播间互动组件库重构，首屏渲染时间从 1.8s 降至 680ms，用户停留时长提升 22%",
+        "设计并推进微前端拆分方案，将 40 万行单体代码拆分为 12 个独立业务域，发布频率提升 3 倍",
+        "建立前端监控告警体系，覆盖 JS 异常、接口成功率、白屏率三大维度，线上问题发现时效缩短至分钟级",
+        "推动团队全量接入 TypeScript，并沉淀了覆盖编码、Review、发布的工程规范文档"
+      ]
+    },
+    {
+      "title": "前端工程师",
+      "subtitle": "滴滴出行",
+      "period": { "start": "2019-08", "end": "2022-02" },
+      "location": "北京",
+      "summary": "参与网约车司机端 Web 应用及配套运营平台的开发。",
+      "highlights": [
+        "独立负责司机认证 H5 流程改版，转化率提升 18%，Bug 率下降 40%",
+        "封装基于 Lottie 的动画组件，支持设计师直接上传 AE 产物，动画接入效率提升 5 倍",
+        "参与 CI/CD 流水线搭建，引入自动化视觉回归测试，每次发布节省约 2 小时人工 QA 时间",
+        "承接公司级无障碍改造专项，主要交互页面 WCAG 2.1 AA 级合规率从 31% 提升至 89%"
+      ]
+    },
+    {
+      "title": "初级前端工程师",
+      "subtitle": "豆瓣",
+      "period": { "start": "2018-07", "end": "2019-07" },
+      "location": "北京",
+      "highlights": [
+        "参与豆瓣阅读 PC 端改版，独立完成书架、推荐流、购买等核心页面的前端实现",
+        "将旧版 jQuery 代码迁移至 Vue 2，降低了后续功能迭代的维护成本",
+        "在实习期间发现并修复 1 个安全漏洞（XSS），获公司安全团队书面致谢"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "title": "软件工程 学士",
+      "subtitle": "华东师范大学",
+      "period": { "start": "2014-09", "end": "2018-06" },
+      "location": "上海",
+      "highlights": [
+        "GPA 3.75/4.0，专业排名前 15%",
+        "毕业设计《基于 WebGL 的大规模地理信息可视化系统》获优秀论文",
+        "连续两年获校级奖学金，参与 ACM 竞赛获省赛铜奖"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "react-aria-combobox",
+      "subtitle": "开源项目 / 个人主导",
+      "period": { "start": "2023-01", "end": "2023-09" },
+      "summary": "一个符合 WAI-ARIA 规范的无障碍下拉搜索组件库，支持 React 18。",
+      "highlights": [
+        "实现键盘导航、屏幕阅读器支持、虚拟滚动三大核心功能",
+        "基于 Vitest + Testing Library 达到 96% 语句覆盖率",
+        "发布后 3 个月 npm 周均下载量突破 5000，GitHub Stars 达 1400+"
+      ]
+    },
+    {
+      "title": "前端性能监控 SDK",
+      "subtitle": "内部平台 / 技术负责人",
+      "period": { "start": "2022-06", "end": "2023-03" },
+      "location": "阿里巴巴",
+      "summary": "轻量级浏览器性能数据采集 SDK，接入端 gzip 后 < 8KB。",
+      "highlights": [
+        "覆盖 LCP、CLS、FID 等 Core Web Vitals 指标，兼容 Chrome 70+",
+        "内部上线后服务 12 个业务团队，日均上报数据量超 5000 万条"
+      ]
+    }
+  ],
+  "skills": [
+    "TypeScript",
+    "React",
+    "Vue 3",
+    "Next.js",
+    "Node.js",
+    "Webpack",
+    "Vite",
+    "CSS / Sass",
+    "Tailwind CSS",
+    "Playwright",
+    "Vitest",
+    "GraphQL",
+    "性能优化",
+    "无障碍（a11y）",
+    "微前端"
+  ],
+  "awards": [
+    "阿里巴巴 2023 年度「十佳技术创新」个人奖",
+    "滴滴出行 2021 年度最佳团队协作奖",
+    "华东师范大学 2018 届优秀毕业生",
+    "open source 贡献者：vite 官方 contributors 名单（PR #12847）",
+    "掘金 2022 年度优秀创作者（年度技术文章阅读量 Top 1%）"
+  ],
+  "languages": [
+    { "name": "中文", "level": 5 },
+    { "name": "英文", "level": 4 },
+    { "name": "日文", "level": 2 }
+  ],
+  "certificates": [
+    { "label": "Google UX", "value": "Google UX Design Professional Certificate（2023）" },
+    { "label": "AWS", "value": "Cloud Practitioner（2022）" },
+    { "label": "W3C", "value": "Web Accessibility Specialist（WAS）考试备考中" }
+  ]
+}
