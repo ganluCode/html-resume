@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://html-resume/schema/catalog/tags.schema.json",
+  "title": "Tags Block",
+  "description": "标签列表区块（技能、语言、兴趣等）",
+  "type": "array",
+  "items": { "type": "string" }
+}

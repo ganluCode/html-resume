@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://html-resume/schema/catalog/key-value.schema.json",
+  "title": "Key-Value Block",
+  "description": "键值对列表区块（证书、其他信息等）",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["label", "value"],
+    "properties": {
+      "label": { "type": "string" },
+      "value": { "type": "string" }
+    },
+    "additionalProperties": false
+  }
+}

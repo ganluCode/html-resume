@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://html-resume/schema/catalog/rated-list.schema.json",
+  "title": "Rated List Block",
+  "description": "带等级的列表区块（技能熟练度等）",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["name", "level"],
+    "properties": {
+      "name": { "type": "string" },
+      "level": {
+        "oneOf": [
+          {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          { "type": "string" }
+        ]
+      }
+    },
+    "additionalProperties": false
+  }
+}

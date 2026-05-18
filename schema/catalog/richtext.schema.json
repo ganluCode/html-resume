@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://html-resume/schema/catalog/richtext.schema.json",
+  "title": "RichText Block",
+  "description": "自由段落区块（个人简介、自我评价等），可为单段字符串或多段字符串数组",
+  "oneOf": [
+    { "type": "string" },
+    {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  ]
+}
