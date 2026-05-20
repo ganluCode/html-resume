@@ -7,12 +7,21 @@ const t = aiBuilderTokens;
 const styles = StyleSheet.create({
   container: {
     marginTop: t.spacing.section,
+    flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
+  },
+  line: {
+    width: 28,
+    height: 1,
+    backgroundColor: t.color.primaryLight,
   },
   text: {
     fontFamily: FONT_INTER,
     fontSize: t.fontSize.xs,
-    color: t.color.textMuted,
+    fontWeight: 600,
+    color: t.color.primary,
+    marginHorizontal: 8,
   },
 });
 
@@ -23,7 +32,9 @@ interface PageFooterProps {
 export function PageFooter({ text }: PageFooterProps) {
   return (
     <View style={styles.container}>
+      <View style={styles.line} />
       <Text style={styles.text}>{text}</Text>
+      <View style={styles.line} />
     </View>
   );
 }

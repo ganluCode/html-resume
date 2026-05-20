@@ -37,6 +37,7 @@ export interface AiBuilderColor {
 }
 
 export interface AiBuilderFontSize {
+  xxs: number;
   xs: number;
   sm: number;
   md: number;
@@ -110,6 +111,7 @@ export const aiBuilderTokens: AiBuilderTokens = {
 
   // §2.4 Font size scale (unit: pt for react-pdf)
   fontSize: {
+    xxs: 6.5,
     xs: 7.5,
     sm: 8.5,
     md: 10,
@@ -133,7 +135,7 @@ export const aiBuilderTokens: AiBuilderTokens = {
     pagePaddingBottomMm: 12,
     pagePaddingLeftMm: 14,
     pagePaddingRightMm: 14,
-    section: 10,
+    section: 6,
     entry: 6,
     cardPadding: 9,
     gap: 8,

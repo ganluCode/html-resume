@@ -24,6 +24,8 @@
 4. **不要修改模板结构**：`src/templates/` 下的模板只组合区块，不要在其中写魔法数字或发明新布局。
 5. **不要在模板/区块中写魔法数字**：所有样式值（颜色、字号、间距、页边距）必须引用 `src/theme/tokens.ts` 中的设计令牌，不要在组件中硬编码数值。
 6. **扩展区块目录是代码级改动**：若确实需要新增第 8 种区块类型，须单独提出并征求用户同意，不可在对话中随手添加。
+7. **字体只能用 TTF / OTF**：`@react-pdf/renderer` 不支持 WOFF / WOFF2，误用会导致预览整页白屏（`RangeError: Offset is outside the bounds of the DataView`）。`public/fonts/` 下只放 `.ttf` / `.otf`。
+8. **中文支持靠字体栈**：模板的 `FONT_*` 常量（见 `src/theme/fonts.ts`）是**字符串数组**形式的字体栈，末尾挂了 CJK 字体；react-pdf 的 `fontSubstitution` 引擎会自动回退渲染中文。`fontFamily` 必须用数组，逗号分隔的字符串无效。组件里统一用这些常量即可，无需为中文单独选字体。详见 `docs/TEMPLATE_GUIDE.md` §6。
 
 ---
 

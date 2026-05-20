@@ -13,7 +13,7 @@ registerFonts()
 const classicResult = loadResume()
 
 export default function App() {
-  const [selectedTemplate, setSelectedTemplate] = useState<TemplateId>('classic');
+  const [selectedTemplate, setSelectedTemplate] = useState<TemplateId>('ai-builder');
 
   if (selectedTemplate === 'classic' && !classicResult.ok) {
     return (

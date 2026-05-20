@@ -4,6 +4,7 @@
   "title": "AI Builder Resume Data",
   "type": "object",
   "required": [
+    "labels",
     "profile",
     "capabilities",
     "featuredProject",
@@ -17,13 +18,48 @@
   ],
   "additionalProperties": false,
   "properties": {
+    "labels": {
+      "type": "object",
+      "description": "可编辑的界面标题文本（section 标题、分组标题、页眉标题）",
+      "required": [
+        "documentTitle",
+        "coreCapabilities",
+        "aiEngineering",
+        "engineeringStack",
+        "featuredProject",
+        "selectedExperiments",
+        "engineeringPhilosophy",
+        "careerEvolution",
+        "engineeringStrengths",
+        "systemImpact",
+        "engineeringMethodology",
+        "education",
+        "footer"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "documentTitle": { "type": "string" },
+        "coreCapabilities": { "type": "string" },
+        "aiEngineering": { "type": "string" },
+        "engineeringStack": { "type": "string" },
+        "featuredProject": { "type": "string" },
+        "selectedExperiments": { "type": "string" },
+        "engineeringPhilosophy": { "type": "string" },
+        "careerEvolution": { "type": "string" },
+        "engineeringStrengths": { "type": "string" },
+        "systemImpact": { "type": "string" },
+        "engineeringMethodology": { "type": "string" },
+        "education": { "type": "string" },
+        "footer": { "type": "string" }
+      }
+    },
     "profile": {
       "type": "object",
       "required": ["nameCn", "nameEn", "title", "subtitle", "summary", "contacts"],
       "additionalProperties": false,
       "properties": {
         "nameCn": { "type": "string", "minLength": 1 },
-        "nameEn": { "type": "string", "minLength": 1 },
+        "nameEn": { "type": "string" },
         "title": { "type": "string" },
         "subtitle": { "type": "string" },
         "summary": { "type": "string" },
@@ -68,7 +104,16 @@
         "description": { "type": "string" },
         "workflowSteps": {
           "type": "array",
-          "items": { "type": "string" }
+          "items": {
+            "type": "object",
+            "required": ["label", "sublabel", "icon"],
+            "additionalProperties": false,
+            "properties": {
+              "label": { "type": "string" },
+              "sublabel": { "type": "string" },
+              "icon": { "type": "string" }
+            }
+          }
         },
         "terminalLogs": {
           "type": "array",
@@ -78,17 +123,26 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["value", "label"],
+            "required": ["value", "label", "icon"],
             "additionalProperties": false,
             "properties": {
               "value": { "type": "string" },
-              "label": { "type": "string" }
+              "label": { "type": "string" },
+              "icon": { "type": "string" }
             }
           }
         },
         "highlights": {
           "type": "array",
-          "items": { "type": "string" }
+          "items": {
+            "type": "object",
+            "required": ["title", "description"],
+            "additionalProperties": false,
+            "properties": {
+              "title": { "type": "string" },
+              "description": { "type": "string" }
+            }
+          }
         }
       }
     },
@@ -96,11 +150,17 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["title", "description"],
+        "required": ["icon", "title", "description", "tags", "link"],
         "additionalProperties": false,
         "properties": {
+          "icon": { "type": "string" },
           "title": { "type": "string" },
-          "description": { "type": "string" }
+          "description": { "type": "string" },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "link": { "type": "string" }
         }
       }
     },
@@ -112,12 +172,14 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["period", "title", "keywords"],
+        "required": ["icon", "period", "titleEn", "titleCn", "bullets"],
         "additionalProperties": false,
         "properties": {
+          "icon": { "type": "string" },
           "period": { "type": "string" },
-          "title": { "type": "string" },
-          "keywords": {
+          "titleEn": { "type": "string" },
+          "titleCn": { "type": "string" },
+          "bullets": {
             "type": "array",
             "items": { "type": "string" }
           }
@@ -128,13 +190,22 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["title", "items"],
+        "required": ["icon", "title", "items"],
         "additionalProperties": false,
         "properties": {
+          "icon": { "type": "string" },
           "title": { "type": "string" },
           "items": {
             "type": "array",
-            "items": { "type": "string" }
+            "items": {
+              "type": "object",
+              "required": ["name", "score"],
+              "additionalProperties": false,
+              "properties": {
+                "name": { "type": "string" },
+                "score": { "type": "integer", "minimum": 0, "maximum": 10 }
+              }
+            }
           }
         }
       }
@@ -143,11 +214,13 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["value", "label"],
+        "required": ["icon", "value", "label", "description"],
         "additionalProperties": false,
         "properties": {
+          "icon": { "type": "string" },
           "value": { "type": "string" },
-          "label": { "type": "string" }
+          "label": { "type": "string" },
+          "description": { "type": "string" }
         }
       }
     },
@@ -155,9 +228,10 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["title", "description"],
+        "required": ["icon", "title", "description"],
         "additionalProperties": false,
         "properties": {
+          "icon": { "type": "string" },
           "title": { "type": "string" },
           "description": { "type": "string" }
         }
@@ -165,10 +239,11 @@
     },
     "education": {
       "type": "object",
-      "required": ["school", "degree", "period"],
+      "required": ["school", "major", "degree", "period"],
       "additionalProperties": false,
       "properties": {
         "school": { "type": "string" },
+        "major": { "type": "string" },
         "degree": { "type": "string" },
         "period": { "type": "string" }
       }

@@ -256,3 +256,40 @@ export const blockRegistry: Record<SectionType, Block> = {
 | A4 固定尺寸 | `<Page size="A4">`，不使用自定义宽高 |
 | 令牌引用方式 | `theme.color.text`、`theme.font.size.body`、`theme.spacing.section` 等 |
 | 字体注册 | 中文字体通过 `Font.register` 在 `src/theme/fonts.ts` 注册，组件内通过 `fontFamily: theme.font.family` 引用 |
+
+---
+
+## 6. 字体规范（重要）
+
+`@react-pdf/renderer` 的字体处理有两条硬性约束，违反任意一条都会导致**整页白屏**或**中文乱码**。
+
+### 6.1 字体格式：只能用 TTF / OTF
+
+`@react-pdf/renderer` **只能解析 TTF 和 OTF 字体**，**不支持 WOFF / WOFF2**。
+
+- 给模板加字体时，`public/fonts/` 下只能放 `.ttf` 或 `.otf` 文件。
+- 误用 `.woff` 会让 react-pdf 在解析时抛 `RangeError: Offset is outside the bounds of the DataView`，整个预览白屏。
+- 若手头只有 WOFF，可解包成 TTF（WOFF 本质是 TrueType 的压缩外壳，子集不变）：
+  ```bash
+  uv run --with fonttools python3 -c "from fontTools.ttLib import TTFont; f=TTFont('x.woff'); f.flavor=None; f.save('x.ttf')"
+  ```
+
+### 6.2 中文支持：用字体栈自动回退
+
+`@react-pdf/renderer` 内置 **`fontSubstitution` 引擎** —— 当 `fontFamily` 是一个
+**字符串数组**（字体栈）时，主字体缺某个字形会自动回退到栈内下一个字体。注意：
+逗号分隔的字符串（如 `'Inter, Noto Sans SC'`）**无效**，会被当成单个字体名而报错，
+必须用数组。拉丁字体（如 Inter）不含中文字形，挂上 CJK 字体作回退即可。
+
+本项目据此在 `src/theme/fonts.ts` 把字体常量定义成字体栈数组，末尾挂 CJK 字体：
+
+| 常量 | 实际值（字体栈数组） |
+|---|---|
+| `FONT_INTER` | `['Inter', 'Noto Sans SC']` |
+| `FONT_JETBRAINS_MONO` | `['JetBrains Mono', 'Noto Sans SC']` |
+| `FONT_NOTO_SANS_SC` | `'Noto Sans SC'` |
+
+因此组件里**统一用 `FONT_INTER`（终端用 `FONT_JETBRAINS_MONO`）即可** —— 拉丁字符走
+Inter，中文字符自动回退到 Noto Sans SC；中英混排、纯中文都能正确渲染，无需逐文本判断。
+
+> 新增字体时，若该字体不含中文，务必在 `fonts.ts` 的字体栈末尾保留一个 CJK 字体。

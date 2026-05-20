@@ -1,6 +1,7 @@
 import { View, Text, StyleSheet } from '@react-pdf/renderer';
 import { aiBuilderTokens } from './tokens';
 import { FONT_INTER, FONT_NOTO_SANS_SC } from './fonts';
+import { ContactIcon } from './icons';
 
 const t = aiBuilderTokens;
 
@@ -31,13 +32,28 @@ const styles = StyleSheet.create({
   rightColumn: {
     width: 155,
     justifyContent: 'center',
+    borderLeftWidth: 1,
+    borderLeftColor: t.color.border,
+    borderLeftStyle: 'solid',
+    paddingLeft: t.spacing.gap,
   },
-  name: {
+  nameRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    marginBottom: 5,
+  },
+  nameCn: {
     fontFamily: FONT_NOTO_SANS_SC,
     fontWeight: 700,
     fontSize: t.fontSize.xxl,
     color: t.color.textMain,
-    marginBottom: 5,
+  },
+  nameEn: {
+    fontFamily: FONT_INTER,
+    fontSize: t.fontSize.lg,
+    color: t.color.textMuted,
+    marginLeft: 8,
+    marginBottom: 3,
   },
   titleText: {
     fontFamily: FONT_INTER,
@@ -61,14 +77,12 @@ const styles = StyleSheet.create({
   contactItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 3,
+    marginBottom: 5,
   },
-  contactLabel: {
-    fontFamily: FONT_INTER,
-    fontWeight: 600,
-    fontSize: t.fontSize.sm,
-    color: t.color.textSecondary,
-    width: 48,
+  contactIconWrap: {
+    width: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   contactValue: {
     fontFamily: FONT_INTER,
@@ -95,9 +109,10 @@ export function ResumeHeader({
   return (
     <View style={styles.container}>
       <View style={styles.leftColumn}>
-        <Text style={styles.name}>
-          {nameCn} / {nameEn}
-        </Text>
+        <View style={styles.nameRow}>
+          <Text style={styles.nameCn}>{nameCn}</Text>
+          {nameEn ? <Text style={styles.nameEn}>{nameEn}</Text> : null}
+        </View>
         <Text style={styles.titleText}>{title}</Text>
         <Text style={styles.subtitleText}>{subtitle}</Text>
         <Text style={styles.summaryText}>{summary}</Text>
@@ -105,7 +120,9 @@ export function ResumeHeader({
       <View style={styles.rightColumn}>
         {contacts.map((contact, index) => (
           <View key={index} style={styles.contactItem}>
-            <Text style={styles.contactLabel}>{contact.label}</Text>
+            <View style={styles.contactIconWrap}>
+              <ContactIcon type={contact.type} size={11} color={t.color.textMain} />
+            </View>
             <Text
               style={
                 contact.type === 'phone'

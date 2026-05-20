@@ -1,21 +1,25 @@
 import { View, Text, StyleSheet } from '@react-pdf/renderer';
 import { aiBuilderTokens } from './tokens';
+import { SectionHeader } from './SectionHeader';
 import { FONT_INTER } from './fonts';
+import { CareerIcon } from './icons';
 
 const t = aiBuilderTokens;
 
-const NODE_OUTER = 16;
-const NODE_INNER = 10;
+const NODE = 8;
 const CONNECTOR_H = 2;
 
 export interface CareerStage {
+  icon: string;
   period: string;
-  title: string;
-  keywords: string[];
+  titleEn: string;
+  titleCn: string;
+  bullets: string[];
 }
 
 export interface CareerTimelineProps {
   stages: CareerStage[];
+  title?: string;
 }
 
 const styles = StyleSheet.create({
@@ -34,140 +38,137 @@ const styles = StyleSheet.create({
     borderRadius: 2,
     marginRight: 6,
   },
-  titleGroup: {
-    flexDirection: 'column',
-  },
   sectionTitle: {
     fontFamily: FONT_INTER,
     fontWeight: 700,
     fontSize: t.fontSize.base,
     color: t.color.textMain,
   },
-  subtitle: {
-    fontFamily: FONT_INTER,
-    fontSize: t.fontSize.xs,
-    color: t.color.textMuted,
-  },
   timelineRow: {
     flexDirection: 'row',
+    alignItems: 'stretch',
   },
   stageCol: {
     flex: 1,
     flexDirection: 'column',
-    alignItems: 'center',
   },
+  // 图标方块 —— 时间线上方，居中
+  iconSquare: {
+    width: 26,
+    height: 26,
+    borderRadius: t.radius.sm,
+    backgroundColor: t.color.tagBlueBg,
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignSelf: 'center',
+    marginBottom: 5,
+  },
+  // 时间线：连接线 + 节点
   nodeArea: {
     flexDirection: 'row',
     alignItems: 'center',
     width: '100%',
-    marginBottom: 6,
+    marginBottom: 7,
   },
   connector: {
     flex: 1,
     height: CONNECTOR_H,
     backgroundColor: t.color.primaryLight,
   },
-  connectorHidden: {
-    flex: 1,
-    height: CONNECTOR_H,
-  },
-  outerRing: {
-    width: NODE_OUTER,
-    height: NODE_OUTER,
-    borderRadius: NODE_OUTER / 2,
-    backgroundColor: t.color.primaryLight,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  innerCircle: {
-    width: NODE_INNER,
-    height: NODE_INNER,
-    borderRadius: NODE_INNER / 2,
+  node: {
+    width: NODE,
+    height: NODE,
+    borderRadius: NODE / 2,
     backgroundColor: t.color.primary,
   },
-  card: {
-    backgroundColor: t.color.bgCard,
-    borderWidth: 1,
-    borderColor: t.color.border,
-    borderRadius: 12,
-    padding: 7,
-    width: '92%',
-    alignItems: 'center',
+  // 阶段内容（左对齐）
+  content: {
+    flexGrow: 1,
+    paddingHorizontal: 6,
   },
-  periodText: {
+  contentDivider: {
+    borderLeftWidth: 1,
+    borderLeftColor: t.color.borderSoft,
+  },
+  period: {
     fontFamily: FONT_INTER,
+    fontWeight: 700,
     fontSize: t.fontSize.xs,
-    color: t.color.textMuted,
+    color: t.color.primary,
     marginBottom: 2,
-    textAlign: 'center',
   },
-  stageTitle: {
+  titleEn: {
     fontFamily: FONT_INTER,
     fontWeight: 700,
     fontSize: t.fontSize.sm,
     color: t.color.textMain,
-    marginBottom: 4,
-    textAlign: 'center',
   },
-  keywordsRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
-    gap: 3,
-  },
-  keyword: {
-    backgroundColor: t.color.tagBlueBg,
-    borderWidth: 1,
-    borderColor: t.color.tagBlueBorder,
-    borderRadius: 20,
-    paddingHorizontal: 5,
-    paddingVertical: 1,
-  },
-  keywordText: {
+  titleCn: {
     fontFamily: FONT_INTER,
     fontSize: t.fontSize.xs,
-    color: t.color.tagBlueText,
+    color: t.color.textMuted,
+    marginBottom: 4,
+  },
+  bulletItem: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    marginBottom: 2,
+  },
+  bulletDot: {
+    width: 2.5,
+    height: 2.5,
+    borderRadius: 1.25,
+    backgroundColor: t.color.primary,
+    marginTop: 3.5,
+    marginRight: 4,
+    flexShrink: 0,
+  },
+  bulletText: {
+    flex: 1,
+    fontFamily: FONT_INTER,
+    fontSize: t.fontSize.xxs,
+    color: t.color.textSecondary,
+    lineHeight: 1.45,
   },
 });
 
-export function CareerTimeline({ stages }: CareerTimelineProps) {
-  const firstYear = stages[0]?.period.split(/[\s–-]/)[0] ?? '';
-  const subtitle = firstYear ? `${firstYear} → Present` : '';
-
+export function CareerTimeline({
+  stages,
+  title = 'Career Evolution',
+}: CareerTimelineProps) {
   return (
     <View style={styles.container}>
-      <View style={styles.sectionHeader}>
-        <View style={styles.accentBar} />
-        <View style={styles.titleGroup}>
-          <Text style={styles.sectionTitle}>Career Evolution</Text>
-          {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
-        </View>
-      </View>
+      <SectionHeader icon="career" title={title} />
 
       <View style={styles.timelineRow}>
         {stages.map((stage, index) => {
           const isFirst = index === 0;
-          const isLast = index === stages.length - 1;
           return (
             <View key={index} style={styles.stageCol}>
-              <View style={styles.nodeArea}>
-                <View style={isFirst ? styles.connectorHidden : styles.connector} />
-                <View style={styles.outerRing}>
-                  <View style={styles.innerCircle} />
-                </View>
-                <View style={isLast ? styles.connectorHidden : styles.connector} />
+              <View style={styles.iconSquare}>
+                <CareerIcon type={stage.icon} size={15} color={t.color.primary} />
               </View>
 
-              <View style={styles.card}>
-                <Text style={styles.periodText}>{stage.period}</Text>
-                <Text style={styles.stageTitle}>{stage.title}</Text>
-                <View style={styles.keywordsRow}>
-                  {stage.keywords.map((kw, ki) => (
-                    <View key={ki} style={styles.keyword}>
-                      <Text style={styles.keywordText}>{kw}</Text>
-                    </View>
-                  ))}
-                </View>
+              <View style={styles.nodeArea}>
+                <View style={styles.connector} />
+                <View style={styles.node} />
+                <View style={styles.connector} />
+              </View>
+
+              <View
+                style={
+                  isFirst ? styles.content : [styles.content, styles.contentDivider]
+                }
+              >
+                <Text style={styles.period}>{stage.period}</Text>
+                <Text style={styles.titleEn}>{stage.titleEn}</Text>
+                <Text style={styles.titleCn}>{stage.titleCn}</Text>
+                {stage.bullets.map((bullet, bi) => (
+                  <View key={bi} style={styles.bulletItem}>
+                    <View style={styles.bulletDot} />
+                    <Text style={styles.bulletText}>{bullet}</Text>
+                  </View>
+                ))}
               </View>
             </View>
           );

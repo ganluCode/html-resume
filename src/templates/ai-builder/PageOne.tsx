@@ -1,13 +1,15 @@
-import { Page, StyleSheet } from '@react-pdf/renderer';
+import { Page, View, StyleSheet } from '@react-pdf/renderer';
 import { aiBuilderTokens } from './tokens';
 import { PageHeader } from './PageHeader';
 import { PageFooter } from './PageFooter';
 import { ResumeHeader } from './ResumeHeader';
 import { SkillTags } from './SkillTags';
-import { FeaturedProject } from './FeaturedProject';
+import { FeaturedProject, Highlight } from './FeaturedProject';
 import { ExperimentsGrid, Experiment } from './ExperimentsGrid';
 import { PhilosophyCard } from './PhilosophyCard';
 import type { Metric } from './MetricsRow';
+import type { WorkflowStep } from './WorkflowDiagram';
+import type { AiBuilderLabels } from './labels';
 
 const t = aiBuilderTokens;
 const MM_TO_PT = 2.8346;
@@ -37,10 +39,10 @@ interface FeaturedProjectData {
   subtitle: string;
   link: string;
   description: string;
-  workflowSteps: string[];
+  workflowSteps: WorkflowStep[];
   terminalLogs: string[];
   metrics: Metric[];
-  highlights: string[];
+  highlights: Highlight[];
 }
 
 export interface PageOneProps {
@@ -49,6 +51,7 @@ export interface PageOneProps {
   featuredProject: FeaturedProjectData;
   experiments: Experiment[];
   philosophy: string[];
+  labels: AiBuilderLabels;
 }
 
 const styles = StyleSheet.create({
@@ -59,6 +62,12 @@ const styles = StyleSheet.create({
     paddingRight: t.spacing.pagePaddingRightMm * MM_TO_PT,
     backgroundColor: t.color.bg,
   },
+  // 底部：精选项目 + 工程理念 左右并排
+  bottomRow: {
+    flexDirection: 'row',
+    alignItems: 'stretch',
+    gap: 10,
+  },
 });
 
 export function PageOne({
@@ -67,13 +76,11 @@ export function PageOne({
   featuredProject,
   experiments,
   philosophy,
+  labels,
 }: PageOneProps) {
-  const emailContact = profile.contacts.find((c) => c.type === 'email');
-  const footerText = `${profile.nameEn} · ${profile.title} · ${emailContact?.value ?? ''}`;
-
   return (
     <Page size="A4" style={styles.page}>
-      <PageHeader current={1} total={2} />
+      <PageHeader current={1} total={2} title={labels.documentTitle} />
       <ResumeHeader
         nameCn={profile.nameCn}
         nameEn={profile.nameEn}
@@ -85,6 +92,9 @@ export function PageOne({
       <SkillTags
         aiEngineering={capabilities.aiEngineering}
         engineeringStack={capabilities.engineeringStack}
+        title={labels.coreCapabilities}
+        aiLabel={labels.aiEngineering}
+        stackLabel={labels.engineeringStack}
       />
       <FeaturedProject
         name={featuredProject.name}
@@ -95,10 +105,13 @@ export function PageOne({
         terminalLogs={featuredProject.terminalLogs}
         metrics={featuredProject.metrics}
         highlights={featuredProject.highlights}
+        title={labels.featuredProject}
       />
-      <ExperimentsGrid experiments={experiments} />
-      <PhilosophyCard lines={philosophy} />
-      <PageFooter text={footerText} />
+      <View style={styles.bottomRow}>
+        <ExperimentsGrid experiments={experiments} title={labels.selectedExperiments} />
+        <PhilosophyCard lines={philosophy} title={labels.engineeringPhilosophy} />
+      </View>
+      <PageFooter text={labels.footer} />
     </Page>
   );
 }

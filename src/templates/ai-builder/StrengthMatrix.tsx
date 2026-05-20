@@ -1,16 +1,60 @@
-import { View, Text, StyleSheet } from '@react-pdf/renderer';
+import { View, Text, StyleSheet, Svg, Circle, Path } from '@react-pdf/renderer';
 import { aiBuilderTokens } from './tokens';
+import { SectionHeader } from './SectionHeader';
 import { FONT_INTER } from './fonts';
+import { StrengthIcon } from './icons';
 
 const t = aiBuilderTokens;
 
+export interface StrengthItem {
+  name: string;
+  /** 熟练度 0–10 的整数，映射为 5 个圆点（支持半点） */
+  score: number;
+}
+
 export interface StrengthGroup {
+  icon: string;
   title: string;
-  items: string[];
+  items: StrengthItem[];
 }
 
 export interface StrengthMatrixProps {
   strengths: StrengthGroup[];
+  title?: string;
+}
+
+const DOT = 5;
+
+/** 单个圆点：full=实心 / half=左半实心 / empty=浅色 */
+function Dot({ kind }: { kind: 'full' | 'half' | 'empty' }) {
+  return (
+    <Svg width={DOT} height={DOT} viewBox="0 0 10 10" style={{ marginLeft: 1.3 }}>
+      <Circle
+        cx={5}
+        cy={5}
+        r={4}
+        fill={kind === 'full' ? t.color.primary : t.color.primaryLight}
+      />
+      {kind === 'half' && <Path d="M5 1 A4 4 0 0 0 5 9 Z" fill={t.color.primary} />}
+    </Svg>
+  );
+}
+
+/** 0–10 分 → 5 个圆点。每点 2 分，奇数分得半点。 */
+function RatingDots({ score }: { score: number }) {
+  const s = Math.max(0, Math.min(10, Math.round(score)));
+  const full = Math.floor(s / 2);
+  const half = s % 2;
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+      {[0, 1, 2, 3, 4].map((i) => {
+        let kind: 'full' | 'half' | 'empty' = 'empty';
+        if (i < full) kind = 'full';
+        else if (i === full && half) kind = 'half';
+        return <Dot key={i} kind={kind} />;
+      })}
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
@@ -35,61 +79,68 @@ const styles = StyleSheet.create({
     fontSize: t.fontSize.base,
     color: t.color.textMain,
   },
-  grid: {
+  row: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
     gap: t.spacing.gap,
   },
   card: {
-    width: '48.5%',
-    backgroundColor: t.color.bgCard,
+    flex: 1,
+    backgroundColor: t.color.bgSoft,
     borderWidth: 1,
     borderColor: t.color.border,
-    borderRadius: 12,
-    padding: 10,
+    borderRadius: t.radius.md,
+    padding: 8,
+  },
+  cardHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 6,
+  },
+  cardIcon: {
+    marginRight: 4,
   },
   cardTitle: {
     fontFamily: FONT_INTER,
     fontWeight: 700,
-    fontSize: t.fontSize.md,
+    fontSize: t.fontSize.sm,
     color: t.color.textMain,
-    marginBottom: 5,
   },
   itemRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 2,
+    justifyContent: 'space-between',
+    marginBottom: 3,
   },
-  bullet: {
-    width: 3,
-    height: 3,
-    borderRadius: 1.5,
-    backgroundColor: t.color.primary,
-    marginRight: 4,
-  },
-  itemText: {
+  itemName: {
+    flex: 1,
     fontFamily: FONT_INTER,
-    fontSize: t.fontSize.sm,
+    fontSize: t.fontSize.xxs,
     color: t.color.textSecondary,
+    marginRight: 4,
   },
 });
 
-export function StrengthMatrix({ strengths }: StrengthMatrixProps) {
+export function StrengthMatrix({
+  strengths,
+  title = 'Engineering Strengths',
+}: StrengthMatrixProps) {
   return (
     <View style={styles.container}>
-      <View style={styles.sectionHeader}>
-        <View style={styles.accentBar} />
-        <Text style={styles.sectionTitle}>Engineering Strengths</Text>
-      </View>
+      <SectionHeader icon="strengths" title={title} />
 
-      <View style={styles.grid}>
-        {strengths.map((group, index) => (
-          <View key={index} style={styles.card}>
-            <Text style={styles.cardTitle}>{group.title}</Text>
-            {group.items.map((item, i) => (
-              <View key={i} style={styles.itemRow}>
-                <View style={styles.bullet} />
-                <Text style={styles.itemText}>{item}</Text>
+      <View style={styles.row}>
+        {strengths.map((group, gi) => (
+          <View key={gi} style={styles.card}>
+            <View style={styles.cardHeader}>
+              <View style={styles.cardIcon}>
+                <StrengthIcon type={group.icon} size={13} color={t.color.primary} />
+              </View>
+              <Text style={styles.cardTitle}>{group.title}</Text>
+            </View>
+            {group.items.map((item, ii) => (
+              <View key={ii} style={styles.itemRow}>
+                <Text style={styles.itemName}>{item.name}</Text>
+                <RatingDots score={item.score} />
               </View>
             ))}
           </View>

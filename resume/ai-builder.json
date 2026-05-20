@@ -1,30 +1,50 @@
 {
+  "labels": {
+    "documentTitle": "AI Workflow Engineer Resume",
+    "coreCapabilities": "核心能力",
+    "aiEngineering": "AI Engineering",
+    "engineeringStack": "Engineering Stack",
+    "featuredProject": "核心项目",
+    "selectedExperiments": "项目精选",
+    "engineeringPhilosophy": "工程理念",
+    "careerEvolution": "职业成长路径",
+    "engineeringStrengths": "工程能力矩阵",
+    "systemImpact": "系统影响力",
+    "engineeringMethodology": "工程方法论",
+    "education": "教育背景",
+    "footer": "软件工程的未来，不是写更多的代码，而是构建更好的系统与流程，让人专注于创造。"
+  },
   "profile": {
     "nameCn": "甘露",
-    "nameEn": "Leo Gan",
+    "nameEn": "Glen",
     "title": "AI Workflow Engineer",
-    "subtitle": "AI Coding Automation / AI Builder",
-    "summary": "13年工程经验，近2年专注 AI Coding Workflow、多Agent自动化与 AI 工程体系建设。",
+    "subtitle": "",
+    "summary": "13年软件工程经验，近2年专注AICodingWorkflow，多Agent自动化与AI工程体系建设，用工程化思维构建AI驱动的下一代软件生产力工具。",
     "contacts": [
       {
         "type": "github",
         "label": "GitHub",
-        "value": "github.com/ganluCode"
+        "value": "https://github.com/ganluCode"
       },
       {
         "type": "blog",
         "label": "Blog",
-        "value": "blog.geekslife.cn"
+        "value": "https://blog.geekslife.cn"
       },
       {
         "type": "email",
         "label": "Email",
-        "value": "geekscode01@gmail.com"
+        "value": "ganlucode@gmail.com"
       },
       {
         "type": "phone",
         "label": "Phone",
         "value": "+86 137xxxx1034"
+      },
+      {
+        "type": "x",
+        "label": "X",
+        "value": "@geekslife001"
       },
       {
         "type": "location",
@@ -35,170 +55,436 @@
   },
   "capabilities": {
     "aiEngineering": [
-      "Multi-Agent Workflow",
-      "DAG Orchestration",
+      "Agent",
+      "Workflow",
+      "LangChain",
       "MCP",
       "GraphRAG",
-      "HITL",
+      "Memory",
       "LLM Routing",
       "AI Coding Automation"
     ],
     "engineeringStack": [
-      "Python",
       "Java",
-      "FastAPI",
+      "Python",
+      "Spring",
       "Next.js",
+      "React",
       "Docker",
       "Kubernetes",
       "Kafka",
-      "Redis"
+      "Redis",
+      "MySQL",
+      "DevOps",
+      "分布式",
+      "微服务"
     ]
   },
   "featuredProject": {
-    "name": "Nezha AI 自动化编程平台",
+    "name": "AI Software Engineering Harness",
     "subtitle": "AI Coding Automation Workflow",
-    "link": "github.com/ganluCode/nezha",
-    "description": "将需求对话、PRD、Feature拆分、Task规划、DAG执行、人在回路验收整合为一套 AI 软件工程流水线。",
+    "link": "https://github.com/ganluCode/nezha",
+    "description": "AI 团队协作式软件工程工作流，从需求对话到PRD、任务拆分、DAG执行、验收交付的全流程自动化系统。让 AI 像工程师团队一样协作，构建 AI-native 软件工程工作流。",
     "workflowSteps": [
-      "Dialog",
-      "PRD",
-      "Feature",
-      "Task DAG",
-      "HITL Review",
-      "Merge"
+      {
+        "label": "对话",
+        "sublabel": "需求理解",
+        "icon": "chat"
+      },
+      {
+        "label": "PRD",
+        "sublabel": "需求设计",
+        "icon": "file"
+      },
+      {
+        "label": "Feature",
+        "sublabel": "拆分规划",
+        "icon": "grid"
+      },
+      {
+        "label": "Task",
+        "sublabel": "任务生成",
+        "icon": "list"
+      },
+      {
+        "label": "DAG 执行",
+        "sublabel": "自动化开发",
+        "icon": "workflow"
+      },
+      {
+        "label": "HITL 验收",
+        "sublabel": "测试修复",
+        "icon": "review"
+      }
     ],
     "terminalLogs": [
-      "$ nezha plan --prd ai-assistant.md",
-      "✓ PRD parsed",
-      "✓ 6 features generated",
-      "✓ 24 tasks scheduled",
-      "✓ DAG execution ready",
-      "✓ HITL review enabled"
+      "$ nezha run --project ai-assistant",
+      "\n",
+      "✓ Requirement parsed",
+      "✓ PRD generated",
+      "✓ Features decomposed",
+      "✓ Task DAG scheduled",
+      "✓ Multi-agent execution started",
+      "✓ HITL validation enabled",
+      "✓ Merge-ready artifacts generated",
+      "✓ Workflow orchestration initialized"
     ],
     "metrics": [
       {
         "value": "5-10x",
-        "label": "MVP开发效率提升"
+        "label": "开发效率提升",
+        "icon": "rocket"
       },
       {
         "value": "60%",
-        "label": "综合模型成本降低"
+        "label": "模型成本降低",
+        "icon": "bot"
       },
       {
-        "value": "4+",
-        "label": "AI原生项目交付"
+        "value": "TDD Workflow",
+        "label": "自动化测试闭环",
+        "icon": "list"
+      },
+      {
+        "value": "Merge-ready",
+        "label": "支持主干合并",
+        "icon": "git-merge"
+      },
+      {
+        "value": "Auto Runtime",
+        "label": "持续自动执行",
+        "icon": "moon"
       }
     ],
     "highlights": [
-      "构建“对话 → PRD → Feature → Task → DAG执行”的多Agent协作链路",
-      "每个 Feature 独立 Git 分支 + worktree，降低主干污染",
-      "内置 HITL 验收与 Bug 修复闭环，保障代码可合并",
-      "支持 Claude 与国产模型路由，按任务复杂度自动降本"
+      {
+        "title": "多层级 Agent 协作",
+        "description": "对话 → PRD → Feature → Task → DAG 执行"
+      },
+      {
+        "title": "DAG 三层编排",
+        "description": "Phase → Feature → Task，天然支持复杂项目"
+      },
+      {
+        "title": "人在回路 (HITL)",
+        "description": "自动验收、自动修复，持续迭代闭环"
+      },
+      {
+        "title": "工程化隔离",
+        "description": "每个 Feature 独立 Git 分支 + Worktree，零冲突"
+      },
+      {
+        "title": "智能模型路由",
+        "description": "按任务复杂度自动选择最优模型，降本增效"
+      },
+      {
+        "title": "代码知识图谱",
+        "description": "Neo4j + GraphRAG 提供全局代码理解能力"
+      }
     ]
   },
   "experiments": [
     {
+      "icon": "chat",
+      "title": "多 Agent 对话平台",
+      "description": "跨 Agent 记忆共享，长期记忆分层智能对话系统",
+      "tags": [
+        "LangChain",
+        "mem0",
+        "FastAPI",
+        "Next.js"
+      ],
+      "link": "https://github.com/ganluCode/multi-agent"
+    },
+    {
+      "icon": "terminal",
       "title": "AI Shell",
-      "description": "自然语言驱动命令行任务编排"
+      "description": "自然语言控制终端，命令执行与系统管理自动化工具",
+      "tags": [
+        "Python",
+        "Tauri",
+        "LangChain",
+        "Agent"
+      ],
+      "link": "https://github.com/ganluCode/ai-shell"
     },
     {
-      "title": "Agent Memory System",
-      "description": "跨 Agent 用户级长期记忆"
-    },
-    {
-      "title": "AI 信息采集器",
-      "description": "自动化信息抓取与结构化整理"
-    },
-    {
-      "title": "HTML Resume Engine",
-      "description": "JSON-driven React Resume Renderer"
+      "icon": "globe",
+      "title": "个人网站",
+      "description": "AI 辅助开发的个人站点，自动化部署与内容生成工作流实践",
+      "tags": [
+        "Next.js",
+        "Remotion",
+        "React",
+        "API"
+      ],
+      "link": "https://blog.geekslife.cn"
     }
   ],
   "philosophy": [
-    "AI Coding is a workflow problem, not just code generation.",
-    "Human engineers should supervise systems, not repeat boilerplate work.",
-    "Automation > repetition."
+    "将复杂软件开发拆解为可编排、可验证、可自动化执行的 Workflow，而不是依赖人工重复操作。",
+    "AI 负责生成与执行，人类负责决策、验收\n与质量边界控制，确保系统稳定可靠。",
+    "软件工程正在从“手工编码”演进为“AI协作 + Workflow编排 + 自动化验证”。",
+    "真正的工程价值不只是写代码，而是通过工具、流程与系统放大团队生产力。"
   ],
   "careerEvolution": [
     {
-      "period": "2013 - 2018",
-      "title": "Backend & Distributed Systems",
-      "keywords": ["Java", "Spring", "Distributed Systems"]
+      "icon": "code",
+      "period": "2013.07 – 2018.09",
+      "titleEn": "深圳天源迪科",
+      "titleCn": "后端开发工程师",
+      "bullets": [
+        "大型业务系统开发",
+        "电信大数据",
+        "Java全栈开发"
+      ]
     },
     {
-      "period": "2018 - 2021",
-      "title": "Full-stack & DevOps Engineering",
-      "keywords": ["Frontend", "Backend", "Docker", "CI/CD"]
+      "icon": "server",
+      "period": "2018.09 – 2021.06",
+      "titleEn": "成都睿沿科技",
+      "titleCn": "高级后端工程师",
+      "bullets": [
+        "企业级平台研发",
+        "微服务架构落地",
+        "技术栈：Java / Spring",
+        "Redis / Kafka / Docker"
+      ]
     },
     {
-      "period": "2021 - 2024",
-      "title": "Scalable Systems & Risk Control",
-      "keywords": ["High Concurrency", "Redis", "Kafka", "Microservices"]
+      "icon": "cloud",
+      "period": "2021.06 – 2024.06",
+      "titleEn": "同盾科技",
+      "titleCn": "资深软件工程师",
+      "bullets": [
+        "风控决策系统架构与开发",
+        "系统性能优化与高可用",
+        "支撑亿级请求处理",
+        "技术栈：K8s / DevOps / 监控体系"
+      ]
     },
     {
-      "period": "2024 - Present",
-      "title": "AI Software Engineering",
-      "keywords": ["Agent", "RAG", "AI Application", "MVP"]
+      "icon": "rocket",
+      "period": "2024.06 – 2025.10",
+      "titleEn": "远程",
+      "titleCn": "AI Full-stack Engineer",
+      "bullets": [
+        "全栈应用开发",
+        "小程序开发",
+        "MVP 快速验证"
+      ]
     },
     {
-      "period": "2025 - Present",
-      "title": "AI Workflow Engineering",
-      "keywords": ["Nezha", "Multi-Agent", "Automation", "HITL"]
+      "icon": "bot",
+      "period": "2025.10 – 至今",
+      "titleEn": "开心宇宙科技",
+      "titleCn": "AI 工作流工程师",
+      "bullets": [
+        "AI Coding Workflow 架构",
+        "多 Agent 自动化体系",
+        "AI 工程化平台建设"
+      ]
     }
   ],
   "strengths": [
     {
-      "title": "AI Workflow",
-      "items": ["Multi-Agent", "DAG", "HITL", "LLM Routing"]
+      "icon": "network",
+      "title": "系统架构",
+      "items": [
+        {
+          "name": "分布式系统",
+          "score": 8
+        },
+        {
+          "name": "高并发设计",
+          "score": 8
+        },
+        {
+          "name": "微服务架构",
+          "score": 8
+        },
+        {
+          "name": "容器化部署",
+          "score": 8
+        },
+        {
+          "name": "高可用架构",
+          "score": 8
+        }
+      ]
     },
     {
-      "title": "System Architecture",
-      "items": ["Distributed Systems", "Microservices", "High Availability"]
+      "icon": "brain",
+      "title": "AI 工程",
+      "items": [
+        {
+          "name": "多Agent协作",
+          "score": 8
+        },
+        {
+          "name": "DAG编排调度",
+          "score": 9
+        },
+        {
+          "name": "RAG/GraphRAG",
+          "score": 8
+        },
+        {
+          "name": "LangChain",
+          "score": 8
+        },
+        {
+          "name": "上下文工程",
+          "score": 7
+        },
+        {
+          "name": "模型路由优化",
+          "score": 7
+        }
+      ]
     },
     {
-      "title": "DevOps & Infrastructure",
-      "items": ["Docker", "Kubernetes", "CI/CD", "Monitoring"]
+      "icon": "code",
+      "title": "开发技能",
+      "items": [
+        {
+          "name": "Java",
+          "score": 9
+        },
+        {
+          "name": "Spring",
+          "score": 9
+        },
+        {
+          "name": "Next.js/React",
+          "score": 7
+        },
+        {
+          "name": "Python",
+          "score": 7
+        },
+        {
+          "name": "SQL/NoSQL",
+          "score": 8
+        }
+      ]
     },
     {
-      "title": "Full-stack Delivery",
-      "items": ["FastAPI", "Next.js", "React", "API Design"]
+      "icon": "infinity",
+      "title": "工程化 & DevOps",
+      "items": [
+        {
+          "name": "Docker",
+          "score": 9
+        },
+        {
+          "name": "Kubernetes",
+          "score": 7
+        },
+        {
+          "name": "CI/CD",
+          "score": 7
+        },
+        {
+          "name": "监控告警",
+          "score": 8
+        },
+        {
+          "name": "日志与追踪",
+          "score": 8
+        }
+      ]
+    },
+    {
+      "icon": "database",
+      "title": "数据与中间件",
+      "items": [
+        {
+          "name": "Kafka",
+          "score": 8
+        },
+        {
+          "name": "Redis",
+          "score": 8
+        },
+        {
+          "name": "PostgreSQL",
+          "score": 7
+        },
+        {
+          "name": "MySQL",
+          "score": 8
+        },
+        {
+          "name": "Elasticsearch",
+          "score": 7
+        }
+      ]
     }
   ],
   "systemImpact": [
     {
+      "icon": "rocket",
       "value": "5-10x",
-      "label": "AI辅助MVP开发效率"
+      "label": "开发效率提升",
+      "description": "AI 自动化流水线，显著提升交付效率"
     },
     {
+      "icon": "trending-down",
       "value": "60%",
-      "label": "模型调用综合成本降低"
+      "label": "模型成本降低",
+      "description": "异构模型路由策略，综合成本降低约 60%"
     },
     {
-      "value": "50+",
-      "label": "企业案例支持经验"
+      "icon": "package",
+      "value": "4+",
+      "label": "AI 原生项目交付",
+      "description": "独立完成 Nezha 等多个 AI 原生项目"
     },
     {
-      "value": "30+",
-      "label": "中标/交付项目经验"
+      "icon": "git-merge",
+      "value": "100%",
+      "label": "代码可合并率",
+      "description": "HITL 验收保障，产出代码可直接合并主干"
+    },
+    {
+      "icon": "users",
+      "value": "1亿+",
+      "label": "请求处理能力",
+      "description": "支撑亿级请求的风控决策系统稳定运行"
     }
   ],
   "methodology": [
     {
-      "title": "Workflow-first Engineering",
-      "description": "将复杂软件开发拆解为可编排、可验证、可自动化执行的 workflow。"
+      "icon": "target",
+      "title": "以目标为驱动",
+      "description": "从业务目标出发，拆解可验证的工程路径，快速闭环迭代。"
     },
     {
-      "title": "Human-in-the-loop Verification",
-      "description": "AI负责生成与执行，人类负责验收、决策与质量边界。"
+      "icon": "workflow",
+      "title": "工作流思维",
+      "description": "将复杂工程流程标准化、自动化，减少重复劳动，提升整体效率。"
     },
     {
-      "title": "Automation Leverage",
-      "description": "优先构建可复用自动化系统，而不是重复完成一次性编码任务。"
+      "icon": "review",
+      "title": "人在回路",
+      "description": "AI 负责执行与生成，人负责决策与验收，确保质量与可控。"
+    },
+    {
+      "icon": "trending-up",
+      "title": "数据与反馈闭环",
+      "description": "通过监控、测试、日志持续反馈，驱动系统持续优化。"
+    },
+    {
+      "icon": "puzzle",
+      "title": "可扩展与可复用",
+      "description": "模块化设计，工具化沉淀，让能力可复用、可扩展、可组合。"
     }
   ],
   "education": {
     "school": "西南石油大学",
-    "degree": "本科",
-    "period": "2009.09 - 2013.06"
+    "major": "",
+    "degree": "全日制统招本科",
+    "period": "2009.09 – 2013.06"
   }
 }

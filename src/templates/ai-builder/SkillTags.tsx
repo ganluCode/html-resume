@@ -1,5 +1,6 @@
 import { View, Text, StyleSheet } from '@react-pdf/renderer';
 import { aiBuilderTokens } from './tokens';
+import { SectionHeader } from './SectionHeader';
 import { FONT_INTER } from './fonts';
 
 const t = aiBuilderTokens;
@@ -7,6 +8,9 @@ const t = aiBuilderTokens;
 export interface SkillTagsProps {
   aiEngineering: string[];
   engineeringStack: string[];
+  title?: string;
+  aiLabel?: string;
+  stackLabel?: string;
 }
 
 const styles = StyleSheet.create({
@@ -16,7 +20,7 @@ const styles = StyleSheet.create({
   sectionHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 6,
+    marginBottom: 8,
   },
   accentBar: {
     width: 3,
@@ -31,85 +35,88 @@ const styles = StyleSheet.create({
     fontSize: t.fontSize.base,
     color: t.color.textMain,
   },
-  groupRow: {
+  // Two side-by-side groups
+  columns: {
     flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 5,
-    flexWrap: 'wrap',
   },
-  groupLabel: {
+  leftCol: {
+    flex: 1.15,
+  },
+  rightCol: {
+    flex: 1,
+  },
+  vDivider: {
+    width: 1,
+    backgroundColor: t.color.border,
+    marginHorizontal: t.spacing.gap,
+  },
+  groupHeader: {
     fontFamily: FONT_INTER,
-    fontWeight: 600,
+    fontWeight: 700,
     fontSize: t.fontSize.sm,
-    color: t.color.textSecondary,
-    marginRight: 6,
-    width: 100,
+    color: t.color.primary,
+    letterSpacing: 0.8,
+    textTransform: 'uppercase',
+    marginBottom: 6,
   },
   tagsWrap: {
-    flex: 1,
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 4,
   },
-  tagBlue: {
-    backgroundColor: t.color.tagBlueBg,
-    borderWidth: 1,
-    borderColor: t.color.tagBlueBorder,
-    borderRadius: 20,
-    paddingHorizontal: 7,
-    paddingVertical: 2,
-    marginRight: 4,
-    marginBottom: 3,
-  },
-  tagBlueText: {
-    fontFamily: FONT_INTER,
-    fontSize: t.fontSize.sm,
-    color: t.color.tagBlueText,
-  },
-  tagGray: {
+  // 统一标签样式：浅灰底 + 黑字
+  tag: {
     backgroundColor: t.color.tagGrayBg,
     borderWidth: 1,
     borderColor: t.color.tagGrayBorder,
     borderRadius: 20,
-    paddingHorizontal: 7,
-    paddingVertical: 2,
-    marginRight: 4,
+    paddingHorizontal: 6,
+    paddingVertical: 1.5,
+    marginRight: 3,
     marginBottom: 3,
   },
-  tagGrayText: {
+  tagText: {
     fontFamily: FONT_INTER,
-    fontSize: t.fontSize.sm,
-    color: t.color.tagGrayText,
+    fontSize: t.fontSize.xs,
+    color: t.color.textMain,
   },
 });
 
-export function SkillTags({ aiEngineering, engineeringStack }: SkillTagsProps) {
+export function SkillTags({
+  aiEngineering,
+  engineeringStack,
+  title = 'Core Capabilities',
+  aiLabel = 'AI Engineering',
+  stackLabel = 'Engineering Stack',
+}: SkillTagsProps) {
   return (
     <View style={styles.container}>
-      <View style={styles.sectionHeader}>
-        <View style={styles.accentBar} />
-        <Text style={styles.sectionTitle}>Core Capabilities</Text>
-      </View>
+      <SectionHeader icon="capability" title={title} />
 
-      <View style={styles.groupRow}>
-        <Text style={styles.groupLabel}>AI Engineering</Text>
-        <View style={styles.tagsWrap}>
-          {aiEngineering.map((tag, index) => (
-            <View key={index} style={styles.tagBlue}>
-              <Text style={styles.tagBlueText}>{tag}</Text>
-            </View>
-          ))}
+      <View style={styles.columns}>
+        {/* Left — AI Engineering */}
+        <View style={styles.leftCol}>
+          <Text style={styles.groupHeader}>{aiLabel}</Text>
+          <View style={styles.tagsWrap}>
+            {aiEngineering.map((tag, index) => (
+              <View key={index} style={styles.tag}>
+                <Text style={styles.tagText}>{tag}</Text>
+              </View>
+            ))}
+          </View>
         </View>
-      </View>
 
-      <View style={styles.groupRow}>
-        <Text style={styles.groupLabel}>Engineering Stack</Text>
-        <View style={styles.tagsWrap}>
-          {engineeringStack.map((tag, index) => (
-            <View key={index} style={styles.tagGray}>
-              <Text style={styles.tagGrayText}>{tag}</Text>
-            </View>
-          ))}
+        <View style={styles.vDivider} />
+
+        {/* Right — Engineering Stack */}
+        <View style={styles.rightCol}>
+          <Text style={styles.groupHeader}>{stackLabel}</Text>
+          <View style={styles.tagsWrap}>
+            {engineeringStack.map((tag, index) => (
+              <View key={index} style={styles.tag}>
+                <Text style={styles.tagText}>{tag}</Text>
+              </View>
+            ))}
+          </View>
         </View>
       </View>
     </View>

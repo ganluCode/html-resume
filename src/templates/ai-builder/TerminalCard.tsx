@@ -10,6 +10,7 @@ export interface TerminalCardProps {
 
 const styles = StyleSheet.create({
   card: {
+    flex: 1,
     backgroundColor: t.color.terminalBg,
     borderRadius: t.radius.md,
     overflow: 'hidden',

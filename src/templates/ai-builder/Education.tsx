@@ -1,55 +1,88 @@
 import { View, Text, StyleSheet } from '@react-pdf/renderer';
 import { aiBuilderTokens } from './tokens';
-import { FONT_INTER, FONT_NOTO_SANS_SC } from './fonts';
+import { SectionHeader } from './SectionHeader';
+import { FONT_INTER } from './fonts';
 
 const t = aiBuilderTokens;
 
 export interface EducationData {
   school: string;
+  major: string;
   degree: string;
   period: string;
 }
 
 export interface EducationProps {
   education: EducationData;
+  title?: string;
 }
 
 const styles = StyleSheet.create({
   container: {
-    borderTopWidth: 1,
-    borderTopColor: t.color.border,
-    paddingTop: 6,
+    marginBottom: t.spacing.section,
+  },
+  sectionHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    marginBottom: 6,
   },
-  label: {
+  accentBar: {
+    width: 3,
+    height: 12,
+    backgroundColor: t.color.primary,
+    borderRadius: 2,
+    marginRight: 6,
+  },
+  sectionTitle: {
     fontFamily: FONT_INTER,
-    fontSize: t.fontSize.xs,
-    color: t.color.textMuted,
-    fontWeight: 600,
+    fontWeight: 700,
+    fontSize: t.fontSize.base,
+    color: t.color.textMain,
   },
-  detail: {
-    fontFamily: FONT_NOTO_SANS_SC,
-    fontSize: t.fontSize.sm,
-    color: t.color.textMuted,
+  card: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: t.color.bgSoft,
+    borderWidth: 1,
+    borderColor: t.color.border,
+    borderRadius: t.radius.md,
+    paddingVertical: 8,
+    paddingHorizontal: 14,
   },
-  separator: {
+  period: {
     fontFamily: FONT_INTER,
     fontSize: t.fontSize.sm,
-    color: t.color.textLight,
+    color: t.color.textSecondary,
+  },
+  school: {
+    fontFamily: FONT_INTER,
+    fontWeight: 700,
+    fontSize: t.fontSize.sm,
+    color: t.color.primary,
+  },
+  major: {
+    fontFamily: FONT_INTER,
+    fontSize: t.fontSize.sm,
+    color: t.color.textSecondary,
+  },
+  degree: {
+    fontFamily: FONT_INTER,
+    fontSize: t.fontSize.sm,
+    color: t.color.textSecondary,
   },
 });
 
-export function Education({ education }: EducationProps) {
+export function Education({ education, title = 'Education' }: EducationProps) {
   return (
     <View style={styles.container}>
-      <Text style={styles.label}>Education</Text>
-      <Text style={styles.detail}>{education.school}</Text>
-      <Text style={styles.separator}>·</Text>
-      <Text style={styles.detail}>{education.degree}</Text>
-      <Text style={styles.separator}>·</Text>
-      <Text style={styles.detail}>{education.period}</Text>
+      <SectionHeader icon="education" title={title} />
+      <View style={styles.card}>
+        <Text style={styles.period}>{education.period}</Text>
+        <Text style={styles.school}>{education.school}</Text>
+        <Text style={styles.major}>{education.major}</Text>
+        <Text style={styles.degree}>{education.degree}</Text>
+      </View>
     </View>
   );
 }

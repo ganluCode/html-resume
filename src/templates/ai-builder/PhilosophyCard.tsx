@@ -1,16 +1,18 @@
 import { View, Text, StyleSheet } from '@react-pdf/renderer';
 import { aiBuilderTokens } from './tokens';
-import { FONT_INTER, FONT_NOTO_SANS_SC } from './fonts';
+import { SectionHeader } from './SectionHeader';
+import { FONT_INTER } from './fonts';
 
 const t = aiBuilderTokens;
 
 export interface PhilosophyCardProps {
   lines: string[];
+  title?: string;
 }
 
 const styles = StyleSheet.create({
   container: {
-    marginBottom: t.spacing.section,
+    flex: 1,
   },
   sectionHeader: {
     flexDirection: 'row',
@@ -31,47 +33,68 @@ const styles = StyleSheet.create({
     color: t.color.textMain,
   },
   card: {
-    backgroundColor: t.color.tagBlueBg,
-    borderWidth: 1,
-    borderColor: t.color.tagBlueBorder,
-    borderRadius: t.radius.lg,
-    padding: t.spacing.cardPadding,
-    flexDirection: 'row',
-  },
-  leftAccent: {
-    width: 3,
-    backgroundColor: t.color.primary,
-    borderRadius: 2,
-    marginRight: 10,
-  },
-  linesContainer: {
     flex: 1,
+    backgroundColor: t.color.bgSoft,
+    borderWidth: 1,
+    borderColor: t.color.border,
+    borderRadius: t.radius.md,
+    padding: 8,
   },
-  line: {
-    fontFamily: FONT_NOTO_SANS_SC,
-    fontSize: t.fontSize.md,
-    color: t.color.tagBlueText,
-    lineHeight: 1.6,
+  openQuote: {
+    fontFamily: FONT_INTER,
+    fontSize: t.fontSize.lg,
+    fontWeight: 700,
+    color: t.color.primaryLight,
+    lineHeight: 1,
+  },
+  closeQuote: {
+    fontFamily: FONT_INTER,
+    fontSize: t.fontSize.lg,
+    fontWeight: 700,
+    color: t.color.primaryLight,
+    lineHeight: 1,
+    alignSelf: 'flex-end',
+  },
+  item: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    marginBottom: 4,
+  },
+  bullet: {
+    width: 3,
+    height: 3,
+    borderRadius: 1.5,
+    backgroundColor: t.color.primary,
+    marginTop: 4,
+    marginRight: 5,
+    flexShrink: 0,
+  },
+  itemText: {
+    flex: 1,
+    fontFamily: FONT_INTER,
+    fontSize: t.fontSize.xxs,
+    color: t.color.textSecondary,
+    lineHeight: 1.5,
   },
 });
 
-export function PhilosophyCard({ lines }: PhilosophyCardProps) {
+export function PhilosophyCard({
+  lines,
+  title = 'Engineering Philosophy',
+}: PhilosophyCardProps) {
   return (
     <View style={styles.container}>
-      <View style={styles.sectionHeader}>
-        <View style={styles.accentBar} />
-        <Text style={styles.sectionTitle}>Engineering Philosophy</Text>
-      </View>
+      <SectionHeader icon="philosophy" title={title} />
 
       <View style={styles.card}>
-        <View style={styles.leftAccent} />
-        <View style={styles.linesContainer}>
-          {lines.map((line, index) => (
-            <Text key={index} style={styles.line}>
-              {line}
-            </Text>
-          ))}
-        </View>
+        <Text style={styles.openQuote}>“</Text>
+        {lines.map((line, index) => (
+          <View key={index} style={styles.item}>
+            <View style={styles.bullet} />
+            <Text style={styles.itemText}>{line}</Text>
+          </View>
+        ))}
+        <Text style={styles.closeQuote}>”</Text>
       </View>
     </View>
   );
