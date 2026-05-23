@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://html-resume/schema/catalog/bullet-list.schema.json",
+  "title": "Bullet List Block",
+  "description": "简单要点列表区块（荣誉、奖项等）",
+  "type": "array",
+  "items": { "type": "string" }
+}

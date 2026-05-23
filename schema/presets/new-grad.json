@@ -1,0 +1,46 @@
+{
+  "sections": [
+    {
+      "id": "header",
+      "title": "个人信息",
+      "type": "header",
+      "order": 1
+    },
+    {
+      "id": "summary",
+      "title": "个人简介",
+      "type": "richtext",
+      "order": 2
+    },
+    {
+      "id": "education",
+      "title": "教育经历",
+      "type": "timeline",
+      "order": 3
+    },
+    {
+      "id": "internships",
+      "title": "实习经历",
+      "type": "timeline",
+      "order": 4
+    },
+    {
+      "id": "projects",
+      "title": "校园项目",
+      "type": "timeline",
+      "order": 5
+    },
+    {
+      "id": "activities",
+      "title": "荣誉与活动",
+      "type": "bullet-list",
+      "order": 6
+    },
+    {
+      "id": "skills",
+      "title": "技能",
+      "type": "tags",
+      "order": 7
+    }
+  ]
+}

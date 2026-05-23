@@ -1,0 +1,52 @@
+{
+  "sections": [
+    {
+      "id": "header",
+      "title": "个人信息",
+      "type": "header",
+      "order": 1
+    },
+    {
+      "id": "summary",
+      "title": "个人简介",
+      "type": "richtext",
+      "order": 2
+    },
+    {
+      "id": "experience",
+      "title": "工作经历",
+      "type": "timeline",
+      "order": 3
+    },
+    {
+      "id": "education",
+      "title": "教育经历",
+      "type": "timeline",
+      "order": 4
+    },
+    {
+      "id": "skills",
+      "title": "技能",
+      "type": "tags",
+      "order": 5
+    },
+    {
+      "id": "awards",
+      "title": "荣誉奖项",
+      "type": "bullet-list",
+      "order": 6
+    },
+    {
+      "id": "languages",
+      "title": "语言能力",
+      "type": "rated-list",
+      "order": 7
+    },
+    {
+      "id": "certificates",
+      "title": "证书资质",
+      "type": "key-value",
+      "order": 8
+    }
+  ]
+}
