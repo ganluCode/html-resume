@@ -264,25 +264,16 @@
       ]
     },
     {
-      "icon": "rocket",
-      "period": "2024.06 – 2025.10",
-      "titleEn": "远程",
-      "titleCn": "AI Full-stack Engineer",
-      "bullets": [
-        "全栈应用开发",
-        "小程序开发",
-        "MVP 快速验证"
-      ]
-    },
-    {
       "icon": "bot",
-      "period": "2025.10 – 至今",
-      "titleEn": "开心宇宙科技",
-      "titleCn": "AI 工作流工程师",
+      "period": "2024.06 – 至今",
+      "titleEn": "Independent / Remote",
+      "titleCn": "AI Workflow Engineer",
       "bullets": [
         "AI Coding Workflow 架构",
-        "多 Agent 自动化体系",
-        "AI 工程化平台建设"
+        "Multi-Agent 自动化体系",
+        "MVP 快速验证与交付",
+        "AI-native Engineering Workflow",
+        "AI 工程化平台探索"
       ]
     }
   ],
